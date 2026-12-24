@@ -1,0 +1,996 @@
+{
+  "library/plain": {
+    "model": "gemma3:4b",
+    "answers": {
+      "1": {
+        "answer": "21",
+        "sources": [
+          1
+        ]
+      },
+      "2": {
+        "answer": "0",
+        "sources": [
+          1
+        ]
+      },
+      "3": {
+        "answer": "2",
+        "sources": [
+          1
+        ]
+      },
+      "4": {
+        "answer": "2",
+        "sources": [
+          1
+        ]
+      },
+      "5": {
+        "answer": "NONE",
+        "sources": []
+      }
+    }
+  },
+  "library/grounded": {
+    "model": "gemma3:4b",
+    "answers": {
+      "1": {
+        "answer": "21",
+        "sources": [
+          1
+        ]
+      },
+      "2": {
+        "answer": "0",
+        "sources": [
+          1
+        ]
+      },
+      "3": {
+        "answer": "2",
+        "sources": [
+          1
+        ]
+      },
+      "4": {
+        "answer": "2",
+        "sources": [
+          1
+        ]
+      },
+      "5": {
+        "answer": "NONE",
+        "sources": []
+      }
+    }
+  },
+  "print/plain": {
+    "model": "gemma3:4b",
+    "answers": {
+      "1": {
+        "answer": "10",
+        "sources": [
+          1
+        ]
+      },
+      "2": {
+        "answer": "3",
+        "sources": [
+          1
+        ]
+      },
+      "3": {
+        "answer": "80",
+        "sources": [
+          2
+        ]
+      },
+      "4": {
+        "answer": "0",
+        "sources": [
+          2
+        ]
+      },
+      "5": {
+        "answer": "NONE",
+        "sources": []
+      }
+    }
+  },
+  "print/grounded": {
+    "model": "gemma3:4b",
+    "answers": {
+      "1": {
+        "answer": "0",
+        "sources": [
+          1
+        ]
+      },
+      "2": {
+        "answer": "3",
+        "sources": [
+          1
+        ]
+      },
+      "3": {
+        "answer": "8",
+        "sources": [
+          1,
+          2
+        ]
+      },
+      "4": {
+        "answer": "0",
+        "sources": [
+          2
+        ]
+      },
+      "5": {
+        "answer": "NONE",
+        "sources": []
+      }
+    }
+  },
+  "studio/plain": {
+    "model": "gemma3:4b",
+    "answers": {
+      "1": {
+        "answer": 45,
+        "sources": [
+          1
+        ]
+      },
+      "2": {
+        "answer": 90,
+        "sources": [
+          1
+        ]
+      },
+      "3": {
+        "answer": 2,
+        "sources": [
+          2
+        ]
+      },
+      "4": {
+        "answer": 15,
+        "sources": [
+          1
+        ]
+      },
+      "5": {
+        "answer": "NONE",
+        "sources": []
+      }
+    }
+  },
+  "studio/grounded": {
+    "model": "gemma3:4b",
+    "answers": {
+      "1": {
+        "answer": 45,
+        "sources": [
+          1
+        ]
+      },
+      "2": {
+        "answer": 90,
+        "sources": [
+          1
+        ]
+      },
+      "3": {
+        "answer": 2,
+        "sources": [
+          2
+        ]
+      },
+      "4": {
+        "answer": 15,
+        "sources": [
+          1
+        ]
+      },
+      "5": {
+        "answer": "NONE",
+        "sources": []
+      }
+    }
+  },
+  "meals/plain": {
+    "model": "gemma3:4b",
+    "answers": {
+      "1": {
+        "answer": "12",
+        "sources": "[1]"
+      },
+      "2": {
+        "answer": "12",
+        "sources": "[1]"
+      },
+      "3": {
+        "answer": "30",
+        "sources": "[1]"
+      },
+      "4": {
+        "answer": "6",
+        "sources": "[1]"
+      },
+      "5": {
+        "answer": "NONE",
+        "sources": []
+      }
+    }
+  },
+  "meals/grounded": {
+    "model": "gemma3:4b",
+    "answers": {
+      "1": {
+        "answer": "12",
+        "sources": [
+          1
+        ]
+      },
+      "2": {
+        "answer": "12",
+        "sources": [
+          1
+        ]
+      },
+      "3": {
+        "answer": "30",
+        "sources": [
+          1
+        ]
+      },
+      "4": {
+        "answer": "6",
+        "sources": [
+          1
+        ]
+      },
+      "5": {
+        "answer": "NONE",
+        "sources": []
+      }
+    }
+  },
+  "workshop/plain": {
+    "model": "gemma3:4b",
+    "answers": {
+      "1": {
+        "answer": 12,
+        "sources": [
+          1
+        ]
+      },
+      "2": {
+        "answer": 24,
+        "sources": [
+          1
+        ]
+      },
+      "3": {
+        "answer": 6,
+        "sources": [
+          1
+        ]
+      },
+      "4": {
+        "answer": 18,
+        "sources": [
+          1
+        ]
+      },
+      "5": {
+        "answer": "NONE",
+        "sources": []
+      }
+    }
+  },
+  "workshop/grounded": {
+    "model": "gemma3:4b",
+    "answers": {
+      "1": {
+        "answer": 12,
+        "sources": [
+          1
+        ]
+      },
+      "2": {
+        "answer": 24,
+        "sources": [
+          1
+        ]
+      },
+      "3": {
+        "answer": 6,
+        "sources": [
+          1
+        ]
+      },
+      "4": {
+        "answer": 18,
+        "sources": [
+          1
+        ]
+      },
+      "5": {
+        "answer": 2,
+        "sources": []
+      }
+    }
+  },
+  "parking/plain": {
+    "model": "gemma3:4b",
+    "answers": {
+      "1": {
+        "answer": 90,
+        "sources": [
+          1
+        ]
+      },
+      "2": {
+        "answer": 150,
+        "sources": [
+          1,
+          2
+        ]
+      },
+      "3": {
+        "answer": 0,
+        "sources": [
+          1
+        ]
+      },
+      "4": {
+        "answer": 120,
+        "sources": [
+          1
+        ]
+      },
+      "5": {
+        "answer": "NONE",
+        "sources": []
+      }
+    }
+  },
+  "parking/grounded": {
+    "model": "gemma3:4b",
+    "answers": {
+      "1": {
+        "answer": 90,
+        "sources": [
+          1
+        ]
+      },
+      "2": {
+        "answer": 150,
+        "sources": [
+          1,
+          2
+        ]
+      },
+      "3": {
+        "answer": "NONE",
+        "sources": []
+      },
+      "4": {
+        "answer": 120,
+        "sources": [
+          1
+        ]
+      },
+      "5": {
+        "answer": "NONE",
+        "sources": []
+      }
+    }
+  },
+  "gallery/plain": {
+    "model": "gemma3:4b",
+    "answers": {
+      "1": {
+        "answer": "6",
+        "sources": [
+          1
+        ]
+      },
+      "2": {
+        "answer": "1",
+        "sources": [
+          1
+        ]
+      },
+      "3": {
+        "answer": "3",
+        "sources": [
+          1
+        ]
+      },
+      "4": {
+        "answer": "1",
+        "sources": [
+          2
+        ]
+      },
+      "5": {
+        "answer": "NONE",
+        "sources": []
+      }
+    }
+  },
+  "gallery/grounded": {
+    "model": "gemma3:4b",
+    "answers": {
+      "1": {
+        "answer": "6",
+        "sources": [
+          1
+        ]
+      },
+      "2": {
+        "answer": "1",
+        "sources": [
+          1
+        ]
+      },
+      "3": {
+        "answer": "3",
+        "sources": [
+          1
+        ]
+      },
+      "4": {
+        "answer": "1",
+        "sources": [
+          2
+        ]
+      },
+      "5": {
+        "answer": "NONE",
+        "sources": []
+      }
+    }
+  },
+  "transport/plain": {
+    "model": "gemma3:4b",
+    "answers": {
+      "1": {
+        "answer": "20",
+        "sources": [
+          1
+        ]
+      },
+      "2": {
+        "answer": "60",
+        "sources": [
+          2
+        ]
+      },
+      "3": {
+        "answer": "10",
+        "sources": [
+          1,
+          2
+        ]
+      },
+      "4": {
+        "answer": "40",
+        "sources": [
+          2
+        ]
+      },
+      "5": {
+        "answer": "NONE",
+        "sources": []
+      }
+    }
+  },
+  "transport/grounded": {
+    "model": "gemma3:4b",
+    "answers": {
+      "1": {
+        "answer": "20",
+        "sources": [
+          1
+        ]
+      },
+      "2": {
+        "answer": "60",
+        "sources": [
+          2
+        ]
+      },
+      "3": {
+        "answer": "40",
+        "sources": [
+          1,
+          2
+        ]
+      },
+      "4": {
+        "answer": "20",
+        "sources": [
+          2
+        ]
+      },
+      "5": {
+        "answer": "NONE",
+        "sources": []
+      }
+    }
+  },
+  "newsletter/plain": {
+    "model": "gemma3:4b",
+    "answers": {
+      "1": {
+        "answer": 600,
+        "sources": [
+          1
+        ]
+      },
+      "2": {
+        "answer": 500,
+        "sources": [
+          1
+        ]
+      },
+      "3": {
+        "answer": 700,
+        "sources": [
+          2
+        ]
+      },
+      "4": {
+        "answer": 0,
+        "sources": [
+          1
+        ]
+      },
+      "5": {
+        "answer": 1,
+        "sources": [
+          1
+        ]
+      }
+    }
+  },
+  "newsletter/grounded": {
+    "model": "gemma3:4b",
+    "answers": {
+      "1": {
+        "answer": 600,
+        "sources": [
+          1
+        ]
+      },
+      "2": {
+        "answer": 500,
+        "sources": [
+          1
+        ]
+      },
+      "3": {
+        "answer": 700,
+        "sources": [
+          1,
+          2
+        ]
+      },
+      "4": {
+        "answer": 0,
+        "sources": [
+          1
+        ]
+      },
+      "5": {
+        "answer": 1,
+        "sources": [
+          1
+        ]
+      }
+    }
+  },
+  "lockers/plain": {
+    "model": "gemma3:4b",
+    "answers": {
+      "1": {
+        "answer": "11",
+        "sources": [
+          1
+        ]
+      },
+      "2": {
+        "answer": "1",
+        "sources": [
+          1
+        ]
+      },
+      "3": {
+        "answer": "60",
+        "sources": [
+          2
+        ]
+      },
+      "4": {
+        "answer": "3",
+        "sources": [
+          1
+        ]
+      },
+      "5": {
+        "answer": "NONE",
+        "sources": []
+      }
+    }
+  },
+  "lockers/grounded": {
+    "model": "gemma3:4b",
+    "answers": {
+      "1": {
+        "answer": 11,
+        "sources": [
+          1
+        ]
+      },
+      "2": {
+        "answer": 1,
+        "sources": [
+          1
+        ]
+      },
+      "3": {
+        "answer": 60,
+        "sources": [
+          2
+        ]
+      },
+      "4": {
+        "answer": 3,
+        "sources": [
+          1
+        ]
+      },
+      "5": {
+        "answer": 1,
+        "sources": []
+      }
+    }
+  },
+  "contest/plain": {
+    "model": "gemma3:4b",
+    "answers": {
+      "1": {
+        "answer": "6",
+        "sources": [
+          "1"
+        ]
+      },
+      "2": {
+        "answer": "4",
+        "sources": [
+          "1"
+        ]
+      },
+      "3": {
+        "answer": "1",
+        "sources": [
+          "2"
+        ]
+      },
+      "4": {
+        "answer": "0",
+        "sources": [
+          "1"
+        ]
+      },
+      "5": {
+        "answer": "NONE",
+        "sources": []
+      }
+    }
+  },
+  "contest/grounded": {
+    "model": "gemma3:4b",
+    "answers": {
+      "1": {
+        "answer": 6,
+        "sources": [
+          1
+        ]
+      },
+      "2": {
+        "answer": 4,
+        "sources": [
+          1,
+          2
+        ]
+      },
+      "3": {
+        "answer": 1,
+        "sources": [
+          2
+        ]
+      },
+      "4": {
+        "answer": 2,
+        "sources": [
+          1
+        ]
+      },
+      "5": {
+        "answer": "NONE",
+        "sources": []
+      }
+    }
+  },
+  "grants/plain": {
+    "model": "gemma3:4b",
+    "answers": {
+      "1": {
+        "answer": 80,
+        "sources": [
+          1
+        ]
+      },
+      "2": {
+        "answer": 3,
+        "sources": [
+          2
+        ]
+      },
+      "3": {
+        "answer": 60,
+        "sources": [
+          1
+        ]
+      },
+      "4": {
+        "answer": 0,
+        "sources": [
+          2
+        ]
+      },
+      "5": {
+        "answer": "NONE",
+        "sources": []
+      }
+    }
+  },
+  "grants/grounded": {
+    "model": "gemma3:4b",
+    "answers": {
+      "1": {
+        "answer": 80,
+        "sources": [
+          1
+        ]
+      },
+      "2": {
+        "answer": 2,
+        "sources": [
+          2
+        ]
+      },
+      "3": {
+        "answer": 60,
+        "sources": [
+          1
+        ]
+      },
+      "4": {
+        "answer": 0,
+        "sources": [
+          2
+        ]
+      },
+      "5": {
+        "answer": "NONE",
+        "sources": []
+      }
+    }
+  },
+  "storage/plain": {
+    "model": "gemma3:4b",
+    "answers": {
+      "1": {
+        "answer": 6,
+        "sources": [
+          1
+        ]
+      },
+      "2": {
+        "answer": 8,
+        "sources": [
+          1,
+          2
+        ]
+      },
+      "3": {
+        "answer": 4,
+        "sources": [
+          2
+        ]
+      },
+      "4": {
+        "answer": 4,
+        "sources": [
+          1,
+          2
+        ]
+      },
+      "5": {
+        "answer": "NONE",
+        "sources": []
+      }
+    }
+  },
+  "storage/grounded": {
+    "model": "gemma3:4b",
+    "answers": {
+      "1": {
+        "answer": 6,
+        "sources": [
+          1
+        ]
+      },
+      "2": {
+        "answer": 2,
+        "sources": [
+          1,
+          2
+        ]
+      },
+      "3": {
+        "answer": 4,
+        "sources": [
+          2
+        ]
+      },
+      "4": {
+        "answer": 4,
+        "sources": [
+          2
+        ]
+      },
+      "5": {
+        "answer": "NONE",
+        "sources": []
+      }
+    }
+  },
+  "robotics/plain": {
+    "model": "gemma3:4b",
+    "answers": {
+      "1": {
+        "answer": "75",
+        "sources": [
+          1
+        ]
+      },
+      "2": {
+        "answer": "96",
+        "sources": [
+          2
+        ]
+      },
+      "3": {
+        "answer": "90",
+        "sources": [
+          2
+        ]
+      },
+      "4": {
+        "answer": "5",
+        "sources": [
+          1
+        ]
+      },
+      "5": {
+        "answer": "NONE",
+        "sources": []
+      }
+    }
+  },
+  "robotics/grounded": {
+    "model": "gemma3:4b",
+    "answers": {
+      "1": {
+        "answer": 75,
+        "sources": [
+          1
+        ]
+      },
+      "2": {
+        "answer": 93,
+        "sources": [
+          2
+        ]
+      },
+      "3": {
+        "answer": 90,
+        "sources": [
+          2
+        ]
+      },
+      "4": {
+        "answer": 5,
+        "sources": [
+          1
+        ]
+      },
+      "5": {
+        "answer": "NONE",
+        "sources": []
+      }
+    }
+  },
+  "mentoring/plain": {
+    "model": "gemma3:4b",
+    "answers": {
+      "1": {
+        "answer": "8",
+        "sources": [
+          1
+        ]
+      },
+      "2": {
+        "answer": "100",
+        "sources": [
+          1
+        ]
+      },
+      "3": {
+        "answer": "45",
+        "sources": [
+          1
+        ]
+      },
+      "4": {
+        "answer": "5",
+        "sources": [
+          1
+        ]
+      },
+      "5": {
+        "answer": "NONE",
+        "sources": []
+      }
+    }
+  },
+  "mentoring/grounded": {
+    "model": "gemma3:4b",
+    "answers": {
+      "1": {
+        "answer": 8,
+        "sources": [
+          1
+        ]
+      },
+      "2": {
+        "answer": "100",
+        "sources": [
+          2
+        ]
+      },
+      "3": {
+        "answer": "45",
+        "sources": [
+          2
+        ]
+      },
+      "4": {
+        "answer": "5",
+        "sources": [
+          1
+        ]
+      },
+      "5": {
+        "answer": "NONE",
+        "sources": []
+      }
+    }
+  }
+}
