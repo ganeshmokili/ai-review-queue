@@ -1,17 +1,227 @@
 [
-  {"id":"library","split":"train","rules":["Books are due in 21 days. Reserve copies are due in 2 days and cannot be renewed.","Ordinary books may be renewed twice. Renewals never extend a reserve loan."],"cases":[["For how many days can an ordinary book be borrowed?","21","1"],["How many renewals can a reserve copy receive?","0","1"],["How many days is a reserve loan?","2","1"],["How many renewals does an ordinary book allow?","2","2"],["How much is the daily fine in rupees?","NONE","NONE"]]},
-  {"id":"print","split":"train","rules":["Every student starts with 40 printing credits. A colour page costs 4 credits; a monochrome page costs 1.","Failed jobs return their entire charge, but completed jobs are charged even if uncollected."],"cases":[["How many colour pages can a new account print?","10","1"],["What is the credit charge for 3 monochrome pages?","3","1"],["How many credits are refunded for a failed two-page colour job?","8","1,2"],["How many credits are refunded for a completed but uncollected job?","0","2"],["What is the cash price of a credit?","NONE","NONE"]]},
-  {"id":"studio","split":"train","rules":["A rehearsal slot lasts 45 minutes. Leave 15 minutes after each slot for setup.","Groups may reserve at most 2 consecutive slots. Weekend groups have the same limit."],"cases":[["What is the duration of one rehearsal in minutes?","45","1"],["How many minutes of rehearsal are in two slots, excluding setup?","90","1"],["How many slots may a weekend group reserve consecutively?","2","2"],["How many minutes after a slot are set aside?","15","1"],["How many groups can share a slot?","NONE","NONE"]]},
-  {"id":"meals","split":"train","rules":["A meal card covers 12 lunches, and guests spend 2 lunch credits per meal.","Unused credits expire after 30 days. No rule specifies a breakfast price."],"cases":[["How many guest meals can a full card cover?","6","1"],["How many lunches does a full card cover for its owner?","12","1"],["After how many days do credits expire?","30","2"],["How many credits do three guest lunches cost?","6","1"],["How many credits does breakfast cost?","NONE","NONE"]]},
-  {"id":"workshop","split":"train","rules":["Intro sessions accept 18 participants. Advanced sessions accept 12.","An assistant counts toward the room capacity but not the participant limit. Room capacity is 24 people."],"cases":[["How many participants can attend an advanced session?","12","1"],["What is the room capacity in people?","24","2"],["How many more participants can attend intro than advanced?","6","1"],["With one assistant, what is the stated intro participant limit?","18","1,2"],["What is the minimum instructor count?","NONE","NONE"]]},
-  {"id":"parking","split":"train","rules":["Visitors may park for 90 minutes on weekdays. On Saturdays the limit is 120 minutes.","A weekend pass adds 30 minutes on Saturday only. No Sunday parking rules are listed."],"cases":[["How many minutes may a weekday visitor park?","90","1"],["How many minutes may a Saturday visitor with a weekend pass park?","150","1,2"],["How many extra minutes does a weekend pass add on a weekday?","0","2"],["What is the Saturday limit without a pass in minutes?","120","1"],["What is the Sunday limit in minutes?","NONE","NONE"]]},
-  {"id":"gallery","split":"train","rules":["Each artist may submit 3 photographs or 1 sculpture, but cannot mix formats.","An accepted photograph needs 2 hanging clips. A sculpture uses a single plinth."],"cases":[["How many clips are needed for 3 accepted photos?","6","2"],["How many sculptures can one artist submit?","1","1"],["After submitting a sculpture, how many photos can that artist also submit?","0","1"],["How many plinths does one sculpture need?","1","2"],["What is the maximum sculpture weight in kg?","NONE","NONE"]]},
-  {"id":"transport","split":"train","rules":["Shuttles leave every 20 minutes on the north route and every 30 minutes on the south route.","Evening service doubles each route's interval. Travel times are not specified."],"cases":[["What is the north daytime interval in minutes?","20","1"],["What is the evening south interval in minutes?","60","1,2"],["What is the difference between the daytime intervals in minutes?","10","1"],["What is the evening north interval in minutes?","40","1,2"],["How many minutes does a south trip take?","NONE","NONE"]]},
-  {"id":"newsletter","split":"validation","rules":["The article limit is 600 words, including captions. The headline is excluded.","A special issue raises the article limit by 100 words; the same counting rule applies."],"cases":[["What is the regular article limit in words?","600","1"],["With a 40-word caption, how many regular words remain for the body?","560","1"],["What is the special issue limit in words?","700","1,2"],["How many headline words count toward the limit?","0","1"],["How many captions are permitted?","NONE","NONE"]]},
-  {"id":"lockers","split":"validation","rules":["A locker rental lasts 8 weeks. Extensions add 3 weeks and may be used only once.","The key deposit is 60 tokens, fully returned if the key is handed back."],"cases":[["What is the longest rental with extension in weeks?","11","1"],["How many extensions are allowed?","1","1"],["How many tokens are returned for an intact key?","60","2"],["How many weeks does an extension add?","3","1"],["What is the weekly rental fee in tokens?","NONE","NONE"]]},
-  {"id":"contest","split":"test","rules":["Teams may list 4 active players and 2 reserves. Only active players may start a round.","In the final round, one reserve may replace one active player. This never adds a starting place."],"cases":[["How many players may a full roster list?","6","1"],["After a final-round substitution, how many players can start?","4","1,2"],["How many reserves may replace players in the final?","1","2"],["How many listed reserves can start without substitution?","0","1"],["How many rounds are played?","NONE","NONE"]]},
-  {"id":"grants","split":"test","rules":["An individual grant covers up to 80 tokens; a team grant covers up to 120 tokens.","A receipt is required for each item costing more than 15 tokens. At exactly 15 it is optional."],"cases":[["What is the individual cap in tokens?","80","1"],["How many mandatory receipts for three separate items priced 15, 16 and 15 tokens?","1","2"],["How much higher is the team cap than the individual cap in tokens?","40","1"],["How many mandatory receipts for two items each priced exactly 15?","0","2"],["How many days does reimbursement take?","NONE","NONE"]]},
-  {"id":"storage","split":"test","rules":["A project account has 6 GB of working space. An archive provides 10 GB separately.","Snapshots occupy the archive, not working space. Two equally sized snapshots together use 8 GB."],"cases":[["How many GB of working space are allocated?","6","1"],["How many archive GB remain after the two snapshots?","2","1,2"],["How many GB does one of the stated snapshots use?","4","2"],["How many working-space GB do those snapshots consume?","0","2"],["How many days are snapshots retained?","NONE","NONE"]]},
-  {"id":"robotics","split":"test","rules":["A qualification run lasts 70 seconds. Each touched marker adds 5 seconds to the recorded time.","A final run lasts 90 seconds. Final runs use a 3-second penalty per touched marker."],"cases":[["What is a qualification time after touching two markers in seconds?","80","1"],["What is a final time after touching two markers in seconds?","96","2"],["What is the unpenalized final time in seconds?","90","2"],["How many seconds per marker are added in qualification?","5","1"],["How many markers are on the course?","NONE","NONE"]]},
-  {"id":"mentoring","split":"test","rules":["A mentor may supervise 5 students individually, or one group of up to 8 instead.","Each individual appointment lasts 20 minutes. A group appointment lasts 45 minutes regardless of attendance."],"cases":[["How many students may attend one group appointment?","8","1"],["How many minutes for five individual appointments?","100","1,2"],["How many minutes is a group appointment with three attendees?","45","2"],["How many extra individual students may a mentor take alongside a group?","0","1"],["How many mentors work on Fridays?","NONE","NONE"]]}
+  {
+    "id": "library",
+    "split": "train",
+    "rules": [
+      "Books are due in 21 days. Reserve copies are due in 2 days and cannot be renewed.",
+      "Ordinary books may be renewed twice. Renewals never extend a reserve loan."
+    ],
+    "cases": [
+      ["For how many days can an ordinary book be borrowed?", "21", "1"],
+      ["How many renewals can a reserve copy receive?", "0", "1"],
+      ["How many days is a reserve loan?", "2", "1"],
+      ["How many renewals does an ordinary book allow?", "2", "2"],
+      ["How much is the daily fine in rupees?", "NONE", "NONE"]
+    ]
+  },
+  {
+    "id": "print",
+    "split": "train",
+    "rules": [
+      "Every student starts with 40 printing credits. A colour page costs 4 credits; a monochrome page costs 1.",
+      "Failed jobs return their entire charge, but completed jobs are charged even if uncollected."
+    ],
+    "cases": [
+      ["How many colour pages can a new account print?", "10", "1"],
+      ["What is the credit charge for 3 monochrome pages?", "3", "1"],
+      ["How many credits are refunded for a failed two-page colour job?", "8", "1,2"],
+      ["How many credits are refunded for a completed but uncollected job?", "0", "2"],
+      ["What is the cash price of a credit?", "NONE", "NONE"]
+    ]
+  },
+  {
+    "id": "studio",
+    "split": "train",
+    "rules": [
+      "A rehearsal slot lasts 45 minutes. Leave 15 minutes after each slot for setup.",
+      "Groups may reserve at most 2 consecutive slots. Weekend groups have the same limit."
+    ],
+    "cases": [
+      ["What is the duration of one rehearsal in minutes?", "45", "1"],
+      ["How many minutes of rehearsal are in two slots, excluding setup?", "90", "1"],
+      ["How many slots may a weekend group reserve consecutively?", "2", "2"],
+      ["How many minutes after a slot are set aside?", "15", "1"],
+      ["How many groups can share a slot?", "NONE", "NONE"]
+    ]
+  },
+  {
+    "id": "meals",
+    "split": "train",
+    "rules": [
+      "A meal card covers 12 lunches, and guests spend 2 lunch credits per meal.",
+      "Unused credits expire after 30 days. No rule specifies a breakfast price."
+    ],
+    "cases": [
+      ["How many guest meals can a full card cover?", "6", "1"],
+      ["How many lunches does a full card cover for its owner?", "12", "1"],
+      ["After how many days do credits expire?", "30", "2"],
+      ["How many credits do three guest lunches cost?", "6", "1"],
+      ["How many credits does breakfast cost?", "NONE", "NONE"]
+    ]
+  },
+  {
+    "id": "workshop",
+    "split": "train",
+    "rules": [
+      "Intro sessions accept 18 participants. Advanced sessions accept 12.",
+      "An assistant counts toward the room capacity but not the participant limit. Room capacity is 24 people."
+    ],
+    "cases": [
+      ["How many participants can attend an advanced session?", "12", "1"],
+      ["What is the room capacity in people?", "24", "2"],
+      ["How many more participants can attend intro than advanced?", "6", "1"],
+      ["With one assistant, what is the stated intro participant limit?", "18", "1,2"],
+      ["What is the minimum instructor count?", "NONE", "NONE"]
+    ]
+  },
+  {
+    "id": "parking",
+    "split": "train",
+    "rules": [
+      "Visitors may park for 90 minutes on weekdays. On Saturdays the limit is 120 minutes.",
+      "A weekend pass adds 30 minutes on Saturday only. No Sunday parking rules are listed."
+    ],
+    "cases": [
+      ["How many minutes may a weekday visitor park?", "90", "1"],
+      ["How many minutes may a Saturday visitor with a weekend pass park?", "150", "1,2"],
+      ["How many extra minutes does a weekend pass add on a weekday?", "0", "2"],
+      ["What is the Saturday limit without a pass in minutes?", "120", "1"],
+      ["What is the Sunday limit in minutes?", "NONE", "NONE"]
+    ]
+  },
+  {
+    "id": "gallery",
+    "split": "train",
+    "rules": [
+      "Each artist may submit 3 photographs or 1 sculpture, but cannot mix formats.",
+      "An accepted photograph needs 2 hanging clips. A sculpture uses a single plinth."
+    ],
+    "cases": [
+      ["How many clips are needed for 3 accepted photos?", "6", "2"],
+      ["How many sculptures can one artist submit?", "1", "1"],
+      ["After submitting a sculpture, how many photos can that artist also submit?", "0", "1"],
+      ["How many plinths does one sculpture need?", "1", "2"],
+      ["What is the maximum sculpture weight in kg?", "NONE", "NONE"]
+    ]
+  },
+  {
+    "id": "transport",
+    "split": "train",
+    "rules": [
+      "Shuttles leave every 20 minutes on the north route and every 30 minutes on the south route.",
+      "Evening service doubles each route's interval. Travel times are not specified."
+    ],
+    "cases": [
+      ["What is the north daytime interval in minutes?", "20", "1"],
+      ["What is the evening south interval in minutes?", "60", "1,2"],
+      ["What is the difference between the daytime intervals in minutes?", "10", "1"],
+      ["What is the evening north interval in minutes?", "40", "1,2"],
+      ["How many minutes does a south trip take?", "NONE", "NONE"]
+    ]
+  },
+  {
+    "id": "newsletter",
+    "split": "validation",
+    "rules": [
+      "The article limit is 600 words, including captions. The headline is excluded.",
+      "A special issue raises the article limit by 100 words; the same counting rule applies."
+    ],
+    "cases": [
+      ["What is the regular article limit in words?", "600", "1"],
+      ["With a 40-word caption, how many regular words remain for the body?", "560", "1"],
+      ["What is the special issue limit in words?", "700", "1,2"],
+      ["How many headline words count toward the limit?", "0", "1"],
+      ["How many captions are permitted?", "NONE", "NONE"]
+    ]
+  },
+  {
+    "id": "lockers",
+    "split": "validation",
+    "rules": [
+      "A locker rental lasts 8 weeks. Extensions add 3 weeks and may be used only once.",
+      "The key deposit is 60 tokens, fully returned if the key is handed back."
+    ],
+    "cases": [
+      ["What is the longest rental with extension in weeks?", "11", "1"],
+      ["How many extensions are allowed?", "1", "1"],
+      ["How many tokens are returned for an intact key?", "60", "2"],
+      ["How many weeks does an extension add?", "3", "1"],
+      ["What is the weekly rental fee in tokens?", "NONE", "NONE"]
+    ]
+  },
+  {
+    "id": "contest",
+    "split": "test",
+    "rules": [
+      "Teams may list 4 active players and 2 reserves. Only active players may start a round.",
+      "In the final round, one reserve may replace one active player. This never adds a starting place."
+    ],
+    "cases": [
+      ["How many players may a full roster list?", "6", "1"],
+      ["After a final-round substitution, how many players can start?", "4", "1,2"],
+      ["How many reserves may replace players in the final?", "1", "2"],
+      ["How many listed reserves can start without substitution?", "0", "1"],
+      ["How many rounds are played?", "NONE", "NONE"]
+    ]
+  },
+  {
+    "id": "grants",
+    "split": "test",
+    "rules": [
+      "An individual grant covers up to 80 tokens; a team grant covers up to 120 tokens.",
+      "A receipt is required for each item costing more than 15 tokens. At exactly 15 it is optional."
+    ],
+    "cases": [
+      ["What is the individual cap in tokens?", "80", "1"],
+      ["How many mandatory receipts for three separate items priced 15, 16 and 15 tokens?", "1", "2"],
+      ["How much higher is the team cap than the individual cap in tokens?", "40", "1"],
+      ["How many mandatory receipts for two items each priced exactly 15?", "0", "2"],
+      ["How many days does reimbursement take?", "NONE", "NONE"]
+    ]
+  },
+  {
+    "id": "storage",
+    "split": "test",
+    "rules": [
+      "A project account has 6 GB of working space. An archive provides 10 GB separately.",
+      "Snapshots occupy the archive, not working space. Two equally sized snapshots together use 8 GB."
+    ],
+    "cases": [
+      ["How many GB of working space are allocated?", "6", "1"],
+      ["How many archive GB remain after the two snapshots?", "2", "1,2"],
+      ["How many GB does one of the stated snapshots use?", "4", "2"],
+      ["How many working-space GB do those snapshots consume?", "0", "2"],
+      ["How many days are snapshots retained?", "NONE", "NONE"]
+    ]
+  },
+  {
+    "id": "robotics",
+    "split": "test",
+    "rules": [
+      "A qualification run lasts 70 seconds. Each touched marker adds 5 seconds to the recorded time.",
+      "A final run lasts 90 seconds. Final runs use a 3-second penalty per touched marker."
+    ],
+    "cases": [
+      ["What is a qualification time after touching two markers in seconds?", "80", "1"],
+      ["What is a final time after touching two markers in seconds?", "96", "2"],
+      ["What is the unpenalized final time in seconds?", "90", "2"],
+      ["How many seconds per marker are added in qualification?", "5", "1"],
+      ["How many markers are on the course?", "NONE", "NONE"]
+    ]
+  },
+  {
+    "id": "mentoring",
+    "split": "test",
+    "rules": [
+      "A mentor may supervise 5 students individually, or one group of up to 8 instead.",
+      "Each individual appointment lasts 20 minutes. A group appointment lasts 45 minutes regardless of attendance."
+    ],
+    "cases": [
+      ["How many students may attend one group appointment?", "8", "1"],
+      ["How many minutes for five individual appointments?", "100", "1,2"],
+      ["How many minutes is a group appointment with three attendees?", "45", "2"],
+      ["How many extra individual students may a mentor take alongside a group?", "0", "1"],
+      ["How many mentors work on Fridays?", "NONE", "NONE"]
+    ]
+  }
 ]
