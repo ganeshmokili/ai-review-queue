@@ -1,45 +1,48 @@
 # AI Review Queue
 
-Which five answers would you review first if you only had time to check twenty percent of a batch? This Python experiment trains logistic regression to rank numerical answers from a local language model by their risk of being wrong.
+A student buys three items for 15, 16 and 15 tokens. Only purchases **over** 15 need a receipt. Asked how many receipts are required, Gemma answered **3** with a short prompt and **2** when asked to cite the rule. The correct answer is **1**.
 
-## Try it
+That question, `grants-2`, came first in the review queue. This project tests whether a small classifier can help someone who only has time to check a few answers.
 
-Use Python 3.12 in a virtual environment. The included model responses let you reproduce the experiment on a CPU.
+## Review the first five
+
+With Python 3.12 in a virtual environment, run
 
 ```sh
 python -m pip install -r requirements.txt
-python triage.py --budget 0.20 --queue queue.csv
-python -m unittest -v
+python triage.py --budget 0.20 --queue queue.csv --blind
 ```
 
-Open the CSV and read from the top. Each row includes both model answers, the grounded prompt's citations, the handbook text, and a reference answer for scoring.
+Open `queue.csv` and check the five rows marked `review_first`. Compare `answer` with the numbered rules. The `plain` column shows the other prompt's answer. Leave off `--blind` to include the answer key, supporting rule numbers and error labels. The CSV always contains the full ranked test set.
 
-## Experiment
+The [recorded responses](data/responses.json) are included. Replaying the experiment needs no model download or API key.
 
-Fifteen fictional student handbooks cover borrowing, grants, transport and other campus activities. Each contains two rules and five questions. The answers include quantities, exceptions, arithmetic, and missing information. The authored key uses `NONE` when a handbook leaves the answer unspecified.
+## What the reviewer catches
 
-For each handbook, Gemma 3 4B answered the same five questions under two prompts. One asks for a short answer. The second requires source citations and allows abstention. Source rules and questions are sent to the model. The reference answer stays in the evaluation code. The target is an incorrect final answer from the second prompt. Citation correctness is a separate issue.
+The first five reviews caught **3 of 7 errors**. Picking five answers at random would catch 1.4 errors on average. This comparison covers only 25 test questions from fictional student handbooks.
 
-Eight whole handbooks form the training split (40 answers), two the validation split (10), and five the test split (25). The score combines disagreement, abstention, citation coverage, numerical evidence, exceptions and calculation cues. It is a ranking score. For the random comparison, the expected number of errors found equals review slots times the fraction of answers containing errors.
-
-| Split | Reviewed | Errors present | Caught | Missed | Expected from random review |
+| Set | Questions | Reviewed | Errors found | Errors missed | Random expectation |
 | --- | ---: | ---: | ---: | ---: | ---: |
-| Validation | 2 / 10 | 3 | 2 | 1 | 0.6 |
-| Test | 5 / 25 | 7 | 3 | 4 | 1.4 |
+| Validation | 10 | 2 | 2 | 1 | 0.6 |
+| Test | 25 | 5 | 3 | 4 | 1.4 |
 
-The test queue achieved 60% precision and 43% recall at that budget. The plain prompt made 6 answer errors on the same 25 questions and the grounded prompt made 7. These small samples describe this run only.
+One miss was `grants-3`. Both prompts said the difference between the 120-token team grant and the 80-token individual grant was 60. Agreement hid a subtraction error. The queue put it in 17th place.
 
-## Three failure modes
+### Did citations help?
 
-1. **Handbook leakage.** A handbook belongs to a single split. A test checks that a duplicated handbook ID is rejected and that the ranker can order candidates with their labels removed.
-2. **Agreement on a wrong number.** The ranker receives citation validity and numerical evidence even when both prompts agree. Calculated answers may be absent from a correct citation. This feature is evidence for review, and four test errors still escaped the queue.
-3. **Misleading overall accuracy.** The report always includes review budget, missed errors, precision, recall and the expected random result. Correct-answer ranking uses no reference labels at inference.
+On the test questions the plain prompt made six mistakes. The second prompt asked for citations, mentioned exceptions and explicitly allowed `NONE` for missing information. It fixed one answer and introduced two errors. Five answers were wrong both times. Several instructions changed together, so this run cannot isolate the effect of citations.
 
-The corpus is synthetic, in English, and limited to short numerical answers. A held-out set of independently collected handbooks would be needed to estimate deployment performance.
+## How ranking works
 
-## Re-run local inference
+Each of the [15 handbooks](data/handbooks.json) has two rules and five questions. Eight entire handbooks go to training, two to validation and five to testing. The answer key stays out of the prompts.
 
-Install Ollama, download `gemma3:4b` and start its local service. Generate to a new file to keep the published run available for comparison.
+A logistic regression model learns from 40 training answers. It uses disagreement, abstention, citation problems, numbers in the cited text and words that suggest exceptions or arithmetic. A calculation can produce a number absent from the text, so that signal alone cannot establish an error. Scores set the order of review. Ties go to the lower question ID.
+
+The target is a wrong final answer under the second prompt. A correct number with a bad citation still counts as a correct answer. Random expectation is the review budget multiplied by the error rate.
+
+## Collect another run
+
+Start [Ollama](https://ollama.com/) locally, then run
 
 ```sh
 ollama pull gemma3:4b
@@ -47,4 +50,6 @@ python generate.py --model gemma3:4b --out data/fresh.json
 python triage.py --responses data/fresh.json
 ```
 
-The generator checkpoints each handbook/prompt pair. Use the same model and prompt definitions when resuming an interrupted run. GitHub Actions runs the tests and evaluates the cached responses on pushes and pull requests.
+[Both prompts](generate.py) run once per handbook. Repeating the command resumes completed batches if their inputs match. Use a new output path after changing a prompt, a handbook or the model. The original run stays in `data/responses.json`.
+
+Run `python -m unittest -v` to check the scoring, CSV export and checkpoint logic without starting Ollama.
